@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameron Cold | POE Engineering Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        industrial: {
+                            navy: '#0f172a',
+                            slate: '#1e293b',
+                            accent: '#f97316', // Industrial orange
+                            gold: '#d97706',
+                            light: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-resume, #printable-resume * {
+                visibility: visible;
+            }
+            #printable-resume {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-105 transition-transform">
+                    CC
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-tight text-white block">Cameron Cold</span>
+                    <span class="text-xs text-orange-400 font-medium uppercase tracking-wider">Industrial Engineering POE</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors text-orange-400 bg-slate-800/60">Home</button>
+                <button onclick="switchTab('resume')" id="nav-resume" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-slate-800/40">Resume</button>
+                <button onclick="switchTab('projects')" id="nav-projects" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-slate-800/40">Projects & Case Study</button>
+                <button onclick="switchTab('goals')" id="nav-goals" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-slate-800/40">Goals</button>
+            </nav>
+
+            <!-- Mobile menu button -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="switchTab('home'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-slate-800">Home</button>
+            <button onclick="switchTab('resume'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800">Resume</button>
+            <button onclick="switchTab('projects'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800">Projects & Case Study</button>
+            <button onclick="switchTab('goals'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-slate-800">Goals</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+        <!-- ================= PAGE 1: HOME / ABOUT ME ================= -->
+        <section id="tab-home" class="tab-content space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-gear animate-spin-slow"></i>
+                        <span>Principles of Engineering (POE) Portfolio</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                        Engineering Efficient Systems <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">From Concept to Scale</span>
+                    </h1>
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        Hello, I'm <strong class="text-white">Cameron Cold</strong>, a high school junior passionate about Industrial and Business-Related Engineering. I specialize in bridging mechanical design with operational workflows, optimizing mechanical advantage, and applying rigorous testing to solve complex real-world challenges.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="switchTab('projects'); showCaseStudy();" class="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg shadow-orange-500/20 transition-all flex items-center space-x-2">
+                            <span>View Featured Case Study</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </button>
+                        <button onclick="switchTab('resume')" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition-all flex items-center space-x-2">
+                            <i class="fa-solid fa-file-lines text-orange-400"></i>
+                            <span>Explore Resume</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Avatar / Photo Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 opacity-30 blur-lg"></div>
+                        <div class="relative bg-slate-950 border border-slate-800 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+                            <div class="w-40 h-40 mx-auto rounded-2xl bg-slate-800 border-2 border-slate-700 overflow-hidden flex items-center justify-center relative group">
+                                <!-- Professional placeholder avatar -->
+                                <div class="absolute inset-0 bg-gradient-to-b from-slate-700 to-slate-900 flex flex-col items-center justify-center text-slate-400">
+                                    <i class="fa-solid fa-user-tie text-6xl text-orange-400 mb-2"></i>
+                                    <span class="text-xs font-medium">Cameron Cold</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Cameron Cold</h3>
+                                <p class="text-sm text-orange-400 font-medium">POE Student & Systems Design Enthusiast</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-left text-xs text-slate-400">
+                                <div><i class="fa-solid fa-check text-orange-400 mr-1.5">></i> CAD Modeling</div>
+                                <div><i class="fa-solid fa-check text-orange-400 mr-1.5"></i> Fabrication</div>
+                                <div><i class="fa-solid fa-check text-orange-400 mr-1.5"></i> Testing & Data</div>
+                                <div><i class="fa-solid fa-check text-orange-400 mr-1.5"></i> Teamwork</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Strengths & Interests Grid -->
+            <div class="pt-8 border-t border-slate-800">
+                <h2 class="text-2xl font-bold text-white mb-6">Core Competencies & Interests</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-xl hover:border-slate-700 transition-colors">
+                        <div class="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Technical & CAD</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Proficient in Computer-Aided Design (CAD), mechanical prototyping, and physical assembly using VEX structural kits and custom fabrication tools.</p>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-xl hover:border-slate-700 transition-colors">
+                        <div class="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Testing & Data Analysis</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Experienced in stress testing, calculating gear ratios, evaluating force vectors, and analyzing test metrics to iteratively improve physical designs.</p>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-xl hover:border-slate-700 transition-colors">
+                        <div class="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Industrial & Business Focus</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Focused on streamlining manufacturing processes, ergonomics (like capping tools), supply chain logistics, and efficient team documentation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 2: RESUME ================= -->
+        <section id="tab-resume" class="tab-content hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-white tracking-tight">Professional Resume</h1>
+                    <p class="text-slate-400 text-sm mt-1">Detailed overview of qualifications, POE skills, and coursework.</p>
+                </div>
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg shadow-orange-500/20 transition-all flex items-center justify-center space-x-2 text-sm no-print">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Print / Download PDF Resume</span>
+                </button>
+            </div>
+
+            <!-- Resume Container (Printable formatted area) -->
+            <div id="printable-resume" class="bg-slate-950 border border-slate-800 rounded-2xl p-8 sm:p-12 space-y-8 shadow-xl text-slate-200">
+                <!-- Resume Header -->
+                <div class="text-center border-b border-slate-800 pb-6 space-y-2">
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight">Cameron Cold</h2>
+                    <p class="text-orange-400 font-medium text-sm">Industrial & Business Engineering Track • Principles of Engineering (POE)</p>
+                    <p class="text-slate-400 text-xs">High School STEM Portfolio • Professional & Academic Candidate</p>
+                </div>
+
+                <!-- Education -->
+                <div class="space-y-3">
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wider border-l-4 border-orange-500 pl-3">Education</h3>
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center bg-slate-900/60 p-4 rounded-xl border border-slate-800/80">
+                        <div>
+                            <h4 class="font-bold text-white">High School STEM & Engineering Academy</h4>
+                            <p class="text-sm text-slate-400">Principles of Engineering (POE) & Introduction to Engineering Design (IED)</p>
+                        </div>
+                        <span class="text-xs text-orange-400 font-semibold mt-1 sm:mt-0">Expected Graduation: 2027</span>
+                    </div>
+                </div>
+
+                <!-- POE Skills -->
+                <div class="space-y-3">
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wider border-l-4 border-orange-500 pl-3">POE Technical Skills</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-sm font-medium flex items-center space-x-2">
+                            <i class="fa-solid fa-cube text-orange-400"></i>
+                            <span>CAD Modeling</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-sm font-medium flex items-center space-x-2">
+                            <i class="fa-solid fa-hammer text-orange-400"></i>
+                            <span>Fabrication</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-sm font-medium flex items-center space-x-2">
+                            <i class="fa-solid fa-flask text-orange-400"></i>
+                            <span>Rigorous Testing</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-sm font-medium flex items-center space-x-2">
+                            <i class="fa-solid fa-chart-bar text-orange-400"></i>
+                            <span>Data Analysis</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-sm font-medium flex items-center space-x-2">
+                            <i class="fa-solid fa-file-lines text-orange-400"></i>
+                            <span>Documentation</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-sm font-medium flex items-center space-x-2">
+                            <i class="fa-solid fa-users text-orange-400"></i>
+                            <span>Teamwork</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relevant Projects -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wider border-l-4 border-orange-500 pl-3">Relevant POE Projects</h3>
+                    <div class="space-y-3">
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 space-y-1">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-white">VEX Tractor Tug of War (Featured Case Study)</h4>
+                                <span class="text-xs bg-orange-500/20 text-orange-400 px-2.5 py-0.5 rounded-full font-semibold">Class Champion</span>
+                            </div>
+                            <p class="text-sm text-slate-300">Designed and fabricated a high-torque VEX tractor utilizing a 2:1 gear ratio chain drive and water bottle ballast weighting. Outpulled all competing class builds in head-to-head pull tests.</p>
+                        </div>
+                        
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 space-y-1">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-white">Clorox Capping Assistance Tool</h4>
+                            </div>
+                            <p class="text-sm text-slate-300">Engineered a 3D-printed and wooden assembly tower providing ergonomic mechanical advantage for tightening spray bottle caps safely and efficiently.</p>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 space-y-1">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-white">Winch & Latch Mechanisms</h4>
+                            </div>
+                            <p class="text-sm text-slate-300">Built precision lifting winches and mechanical latch linkage assemblies using VEX structural framing, shafts, and collar components.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 3: PROJECTS & CASE STUDY ================= -->
+        <section id="tab-projects" class="tab-content hidden space-y-10">
+            <div class="border-b border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-white tracking-tight">Projects & Featured Case Study</h1>
+                    <p class="text-slate-400 text-sm mt-1">Explore all semester POE projects, complete with design evidence and technical metrics.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="showProjectsOverview()" id="btn-overview" class="px-4 py-2 rounded-lg text-sm font-semibold bg-orange-500 text-white transition-all">All Projects</button>
+                    <button onclick="showCaseStudy()" id="btn-casestudy" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Featured Case Study</button>
+                </div>
+            </div>
+
+            <!-- VIEW A: ALL 5 PROJECT CARDS -->
+            <div id="projects-grid-view" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Project 1: Tractor (Featured Card) -->
+                    <div class="bg-slate-950 border-2 border-orange-500/50 rounded-2xl overflow-hidden shadow-xl flex flex-col group hover:border-orange-500 transition-all">
+                        <div class="relative h-48 bg-slate-900 overflow-hidden">
+                            <img src="image_0c8349.png" alt="VEX Tractor Tug of War Power Path" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f97316?text=Tractor+Tug+of+War';">
+                            <span class="absolute top-3 right-3 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Featured Case Study</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h3 class="text-xl font-bold text-white">VEX Tractor Tug of War</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">Engineered a heavy-duty VEX tractor utilizing a 24-tooth motor gear driving a 48-tooth axle gear via chain (2:1 gear ratio). Equipped with water bottle ballast weights to maximize traction, our build successfully defeated every opponent to win the class championship.</p>
+                            </div>
+                            <div class="space-y-3 pt-2 border-t border-slate-800">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-xs bg-slate-900 text-orange-400 px-2.5 py-1 rounded-md border border-slate-800">CAD</span>
+                                    <span class="text-xs bg-slate-900 text-orange-400 px-2.5 py-1 rounded-md border border-slate-800">Fabrication</span>
+                                    <span class="text-xs bg-slate-900 text-orange-400 px-2.5 py-1 rounded-md border border-slate-800">Testing</span>
+                                    <span class="text-xs bg-slate-900 text-orange-400 px-2.5 py-1 rounded-md border border-slate-800">Gear Ratios</span>
+                                </div>
+                                <button onclick="showCaseStudy()" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-all flex items-center justify-center space-x-2">
+                                    <span>Read Full Case Study</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Winch -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col group hover:border-slate-700 transition-all">
+                        <div class="relative h-48 bg-slate-900 overflow-hidden">
+                            <img src="image_0ce863.jpg" alt="VEX Winch Mechanism" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/64748b?text=Winch+Mechanism';">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h3 class="text-xl font-bold text-white">VEX Winch Mechanism</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">Built a vertical VEX structural metal frame supporting a motorized spool and string assembly. Designed to lift and lower stacked weighted VEX wheels with precise mechanical control.</p>
+                            </div>
+                            <div class="space-y-3 pt-2 border-t border-slate-800">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Torque</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Assembly</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Teamwork</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Latch -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col group hover:border-slate-700 transition-all">
+                        <div class="relative h-48 bg-slate-900 overflow-hidden">
+                            <img src="image_0cf3e8.png" alt="Mechanical Latch Assembly" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/64748b?text=Latch+Mechanism';">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h3 class="text-xl font-bold text-white">Mechanical Latch Assembly</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">Constructed a multi-plate mechanical latch featuring custom linkages, pivot shafts, and pillow block bearings. Tested smooth engagement and secure locking mechanisms.</p>
+                            </div>
+                            <div class="space-y-3 pt-2 border-t border-slate-800">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Linkages</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Documentation</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Precision</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Clorox Capping Tool -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col group hover:border-slate-700 transition-all">
+                        <div class="relative h-48 bg-slate-900 overflow-hidden">
+                            <img src="591.jpg" alt="Clorox Capping Assistance Tool" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/64748b?text=Clorox+Capping+Tool';">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h3 class="text-xl font-bold text-white">Clorox Capping Assistance Tool</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">Designed an ergonomic industrial assistance tool combining 3D-printed modular drums and wooden support framing. Streamlines secure cap tightening for spray bottles while reducing hand strain.</p>
+                            </div>
+                            <div class="space-y-3 pt-2 border-t border-slate-800">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Ergonomics</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">3D Printing</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Industrial Design</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: Silly Walk -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col group hover:border-slate-700 transition-all">
+                        <div class="relative h-48 bg-slate-900 overflow-hidden flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+                            <div class="text-center p-4">
+                                <i class="fa-solid fa-robot text-5xl text-orange-400 mb-2"></i>
+                                <p class="text-xs text-slate-400 font-medium">VEX Kinematic Build</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h3 class="text-xl font-bold text-white">Silly Walk (Penguin Robot)</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">Built an articulated VEX robot engineered with specialized linkages to mimic a distinctive waddling "penguin" gait. Explored linkage geometry, motor torque distribution, and motion simulation.</p>
+                            </div>
+                            <div class="space-y-3 pt-2 border-t border-slate-800">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Kinematics</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">VEX Build</span>
+                                    <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800">Creativity</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- VIEW B: FEATURED CASE STUDY (FULL DEPTH) -->
+            <div id="case-study-view" class="hidden space-y-10 bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl">
+                <!-- Case Study Header -->
+                <div class="border-b border-slate-800 pb-6 space-y-3">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold uppercase">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>Featured Case Study • Class Champion</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">VEX Tractor Tug of War Challenge</h2>
+                    <p class="text-slate-300 text-base">A comprehensive engineering evaluation of mechanical advantage, gear ratios, traction dynamics, and iterative prototyping.</p>
+                </div>
+
+                <!-- 1. Challenge & My Role -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-white flex items-center space-x-2 border-l-4 border-orange-500 pl-3">
+                        <span>1. Challenge and My Role</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/60 p-6 rounded-xl border border-slate-800">
+                        <div class="space-y-2">
+                            <h4 class="font-semibold text-orange-400 text-sm uppercase tracking-wide">The Problem & Constraints</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                The class challenge required engineering a tractor using standard VEX parts to compete in a head-to-head tug of war against opposing student builds. Constraints included strict motor limitations, standard VEX metal stock, and the need for high pulling force without gear stalling or wheel slippage.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-semibold text-orange-400 text-sm uppercase tracking-wide">My Personal Ownership</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                As part of the team, I personally owned the <strong class="text-white">drivetrain gear ratio calculations, power path assembly, and chassis weight distribution</strong>. I calculated the optimal torque multiplier and oversaw the integration of ballast weights to maximize friction.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Engineering Concepts -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-white flex items-center space-x-2 border-l-4 border-orange-500 pl-3">
+                        <span>2. Engineering Concepts</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-800 space-y-2">
+                            <div class="text-orange-400 font-bold text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-gears"></i>
+                                <span>Gear Ratios & Torque</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                We implemented a 2:1 gear reduction ratio using a 24-tooth motor gear driving a 48-tooth axle gear via a robust VEX chain drive. This halved rotational speed while doubling available wheel torque.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-800 space-y-2">
+                            <div class="text-orange-400 font-bold text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-weight-scale"></i>
+                                <span>Forces & Traction</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                To prevent wheel spin (traction slip), we placed filled water bottles securely on top of each side of the chassis, significantly increasing normal force ($F_n$) and maximizing frictional grip against the pulling surface.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-800 space-y-2">
+                            <div class="text-orange-400 font-bold text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Structures & Materials</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Built with dual 4x12 structural metal frames, 4-wheel drive, and pillow block bearings to ensure zero chassis flex or axle misalignment under maximum tensile load.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Evidence and Results (Images with captions & data) -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-white flex items-center space-x-2 border-l-4 border-orange-500 pl-3">
+                        <span>3. Evidence and Results</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Image 1 -->
+                        <div class="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden space-y-3 p-4">
+                            <div class="h-56 bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center">
+                                <img src="image_0c8349.png" alt="Tractor power path schematic and gear train setup" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f97316?text=Power+Path+Schematic';">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Figure 1: Power Path & Gear Train Schematic</h4>
+                                <p class="text-xs text-slate-400 mt-1">Illustrating the 24-tooth motor gear driving the 48-tooth axle gear via chain, yielding a 2:1 torque multiplication.</p>
+                            </div>
+                        </div>
+
+                        <!-- Image 2 -->
+                        <div class="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden space-y-3 p-4">
+                            <div class="h-56 bg-slate-950 rounded-lg overflow-hidden flex items-center justify-center">
+                                <img src="Screenshot 2026-12-16 9.54.00 AM.png" alt="Fully assembled tractor with water bottle ballast weights" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f97316?text=Assembled+Tractor';">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Figure 2: Final Tractor Assembly & Ballast</h4>
+                                <p class="text-xs text-slate-400 mt-1">Shows the water bottles strapped securely over the chassis for increased traction and normal force during competition.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Box -->
+                    <div class="bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/30 p-6 rounded-xl space-y-3">
+                        <h4 class="font-bold text-orange-400 text-sm uppercase tracking-wide">Competition Test Metrics & Actual Numbers</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                            <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+                                <span class="block text-2xl font-extrabold text-white">2:1</span>
+                                <span class="text-xs text-slate-400">Gear Ratio Reduction</span>
+                            </div>
+                            <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+                                <span class="block text-2xl font-extrabold text-white">4WD</span>
+                                <span class="text-xs text-slate-400">Drivetrain Configuration</span>
+                            </div>
+                            <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+                                <span class="block text-2xl font-extrabold text-white">100%</span>
+                                <span class="text-xs text-slate-400">Class Tournament Win Rate</span>
+                            </div>
+                            <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+                                <span class="block text-2xl font-extrabold text-white">2</span>
+                                <span class="text-xs text-slate-400">Water Bottle Ballast Units</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Skills Utilized -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-white flex items-center space-x-2 border-l-4 border-orange-500 pl-3">
+                        <span>4. Skills Utilized</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-orange-400 font-medium">CAD Modeling</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-orange-400 font-medium">VEX Hardware Fabrication</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-orange-400 font-medium">Gear Ratio Calculations</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-orange-400 font-medium">Traction & Force Analysis</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-orange-400 font-medium">Iterative Troubleshooting</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-orange-400 font-medium">Team Collaboration</span>
+                    </div>
+                </div>
+
+                <!-- 5. Impact & Next Time -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-white flex items-center space-x-2 border-l-4 border-orange-500 pl-3">
+                        <span>5. Impact and Next Time</span>
+                    </h3>
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">What I Would Change Next Time</h4>
+                            <p class="text-sm text-slate-300 mt-1 leading-relaxed">
+                                While our chassis performed exceptionally well, we encountered initial minor setbacks with axle gear alignment and stripped shaft collars. Next time, I would incorporate lock rings earlier in the design phase and streamline the gear replacement workflow to reduce assembly downtime.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-800 pt-3">
+                            <h4 class="font-semibold text-white text-sm">Career & Engineering Perspective Impact</h4>
+                            <p class="text-sm text-slate-300 mt-1 leading-relaxed">
+                                Winning the class championship reinforced my interest in industrial and business engineering. It demonstrated how mechanical efficiency, physical testing, and resource optimization directly translate into competitive advantage and operational success.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end">
+                    <button onclick="showProjectsOverview()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span>Back to All Projects</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 4: GOALS ================= -->
+        <section id="tab-goals" class="tab-content hidden space-y-10">
+            <div class="border-b border-slate-800 pb-6">
+                <h1 class="text-3xl font-extrabold text-white tracking-tight">Future Goals & Career Vision</h1>
+                <p class="text-slate-400 text-sm mt-1">My academic path, engineering field interests, and portfolio milestones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Engineering Fields & Careers -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-8 space-y-6 shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <h2 class="text-2xl font-bold text-white">Industrial & Business Engineering</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            I am intensely curious about the intersection of engineering design and business operations. My career aspirations center around <strong class="text-white">Industrial Engineering, Supply Chain Management, and Business Operations Engineering</strong>—optimizing how products are built, moved, and scaled efficiently.
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-4 border-t border-slate-800">
+                        <h3 class="text-sm font-semibold text-orange-400 uppercase tracking-wider">Curious College & Training Paths</h3>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-chevron-right text-xs text-orange-400"></i>
+                                <span>University Industrial Engineering (B.S.) programs</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-chevron-right text-xs text-orange-400"></i>
+                                <span>Supply Chain & Operations Management concentrations</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-chevron-right text-xs text-orange-400"></i>
+                                <span>Technological entrepreneurship and systems automation</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- May Portfolio Goal -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-8 space-y-6 shadow-xl flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="space-y-3">
+                            <h2 class="text-2xl font-bold text-white">Specific Goal by May</h2>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                By May, I want to add an advanced automated manufacturing simulation and a fully documented CAD assembly package for an optimized conveyor or sorting system to my portfolio.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+                            <h3 class="text-xs font-semibold text-orange-400 uppercase tracking-wider">Honest & Specific Milestone</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                While my specific career focus may evolve as I gain more hands-on lab experience, my core dedication to building efficient mechanical and business-oriented systems remains firm.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                        <span>Cameron Cold Portfolio</span>
+                        <span class="text-orange-400 font-semibold">Updated for Spring Term</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 mt-16 text-center text-slate-500 text-xs">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>© 2026 Cameron Cold. Principles of Engineering (POE) Portfolio. All rights reserved.</p>
+            <p>Professional school-appropriate portfolio designed for engineering evaluation.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+
+            // Show target tab
+            const target = document.getElementById('tab-' + tabId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update nav buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('text-orange-400', 'bg-slate-800/60');
+                btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/40');
+            });
+
+            const activeNav = document.getElementById('nav-' + tabId);
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/40');
+                activeNav.classList.add('text-orange-400', 'bg-slate-800/60');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showCaseStudy() {
+            document.getElementById('projects-grid-view').classList.add('hidden');
+            document.getElementById('case-study-view').classList.remove('hidden');
+            
+            // Update sub-tabs
+            document.getElementById('btn-overview').classList.remove('bg-orange-500', 'text-white');
+            document.getElementById('btn-overview').classList.add('bg-slate-800', 'text-slate-300');
+            
+            document.getElementById('btn-casestudy').classList.remove('bg-slate-800', 'text-slate-300');
+            document.getElementById('btn-casestudy').classList.add('bg-orange-500', 'text-white');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showProjectsOverview() {
+            document.getElementById('case-study-view').classList.add('hidden');
+            document.getElementById('projects-grid-view').classList.remove('hidden');
+            
+            // Update sub-tabs
+            document.getElementById('btn-casestudy').classList.remove('bg-orange-500', 'text-white');
+            document.getElementById('btn-casestudy').classList.add('bg-slate-800', 'text-slate-300');
+            
+            document.getElementById('btn-overview').classList.remove('bg-slate-800', 'text-slate-300');
+            document.getElementById('btn-overview').classList.add('bg-orange-500', 'text-white');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
